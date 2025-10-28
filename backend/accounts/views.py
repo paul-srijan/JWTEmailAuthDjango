@@ -63,7 +63,8 @@ class VerifyEmailView(APIView):
             return Response({"Error":"Token Expired"}, status=status.HTTP_400_BAD_REQUEST)
         except jwt.InvalidTokenError:
             return Response({"Error":"Invalid Token"} , status=status.HTTP_400_BAD_REQUEST)
-        
+
+  
 from rest_framework_simplejwt.tokens import RefreshToken
 
 class LoginView(APIView):

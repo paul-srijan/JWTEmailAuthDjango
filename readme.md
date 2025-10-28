@@ -1,6 +1,4 @@
-Here’s a clean, professional **GitHub project description and README introduction** for your project **`JWTEmailAuth`** 👇
 
----
 
 ### 🛡️ JWTEmailAuth
 
@@ -8,6 +6,7 @@ Here’s a clean, professional **GitHub project description and README introduct
 It provides **user registration, email verification, and login** workflows using **JWT-based verification links**, ensuring both strong security and a smooth user experience.
 
 ---
+
 
 ### 🚀 Features
 
@@ -83,7 +82,50 @@ DEBUG=True
 * 🛡️ Refresh token rotation and revocation list
 
 ---
+## 🖼️ Screenshots
 
+### 📨 Registration & Verification Flow
+![Registration Verification Flow](assets/verification.png)
+
+<!-- ### 🔑 Login Token Flow -->
+<!-- ![Login Token Flow](assets/login_flow.png) -->
+
+##  Code
+
+### send verification mail
+
+
+```python
+
+    def send_verification_mail(email,token):
+    subject = "This is your verification link :)"
+    verification_link = f"http://localhost:8000/api/verify-email/?token={token}"
+    message = f"hello!sir :) please verify the link by clicking on the varification link below for Django: {verification_link}"
+    send_mail(subject , message , settings.EMAIL_HOST_USER , [email])
+```
+
+### Views Register Mail
+
+```python
+class RegisterView(APIView):
+    def post(self,request):
+        email = request.data.get("email")
+        password = request.data.get("password")
+        bio = request.data.get("bio")
+
+        if User.objects(email=email).first():
+            return Response({"error: Email Already Exists"} , status=status.HTTP_400_BAD_REQUEST)
+
+        hashed_pass = make_password(password)
+        token = generate_verification_token(email)
+        user = User(email=email , password=hashed_pass , bio = bio , verification_token = token)
+        user.save()
+
+        send_verification_mail(email,token)
+
+        return Response({"message": "User Registered. Check your Email to verify"})
+```
+    
 ### 🧑‍💻 Author
 
 **Srijan Paul**
